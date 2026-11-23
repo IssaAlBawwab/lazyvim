@@ -4,16 +4,15 @@ return {
     "benlubas/molten-nvim",
     version = "^1.0.0",
     build = ":UpdateRemotePlugins",
-    dependencies = {
-      "3rd/image.nvim",
-    },
     init = function()
       -- Output displayed as virtual text below the cell
       vim.g.molten_output_virt_lines = true
       -- Don't open output window automatically
       vim.g.molten_auto_open_output = false
-      -- Image provider (uses image.nvim)
-      vim.g.molten_image_provider = "image.nvim"
+      -- Molten has no snacks.image backend, so plots render as text.
+      -- To get inline plots back: set this to "image.nvim" and re-add
+      -- "3rd/image.nvim" as a dependency of this spec.
+      vim.g.molten_image_provider = "none"
       -- Wrap long output lines
       vim.g.molten_wrap_output = true
       -- Max output height in lines
@@ -34,20 +33,6 @@ return {
         mode = "v",
         desc = "Molten Eval Visual",
       },
-    },
-  },
-
-  -- image.nvim: Render images (plots) in terminal
-  {
-    "3rd/image.nvim",
-    opts = {
-      backend = "kitty",
-      max_width = 100,
-      max_height = 12,
-      max_height_window_percentage = math.huge,
-      max_width_window_percentage = math.huge,
-      window_overlap_clear_enabled = true,
-      window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
     },
   },
 
